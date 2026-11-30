@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>光缆生产工艺数据处理系统</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Microsoft YaHei', Arial, sans-serif;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .tab-container {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 30px;  /* 增加到30px */
+      border-bottom: 1px solid #ddd;
+      flex-wrap: wrap;
+      padding-bottom: 10px;  /* 新增：内边距 */
+    }
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #4CAF50;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #555;
+      margin-top: 20px;
+      margin-bottom: 15px;
+      font-size: 18px;
+      border-left: 4px solid #4CAF50;
+      padding-left: 12px;
+    }
+    h3 {
+      color: #555;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+    .upload-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .upload-card {
+      flex: 1;
+      min-width: 300px;
+      border: 1px solid #ddd;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .upload-card h3 {
+      color: #4CAF50;
+    }
+    .upload-card input[type="file"] {
+      margin: 15px 0;
+      padding: 10px;
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #fafafa;
+    }
+    .upload-card button {
+      margin-top: 5px;
+      width: 100%;
+    }
+    .file-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      min-height: 36px;
+    }
+    button {
+      padding: 10px 24px;
+      font-size: 14px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: #4CAF50;
+    }
+    .btn-secondary {
+      background-color: #2196F3;
+    }
+    .btn-secondary:hover {
+      background-color: #0b7dda;
+    }
+    .btn-warning {
+      background-color: #ff9800;
+    }
+    .btn-warning:hover {
+      background-color: #e68900;
+    }
+    .badge-job4 {
+      background-color: #f3e5f5;
+      color: #6a1b9a;
+    }
+    .btn-danger {
+      background-color: #9c27b0;
+    }
+    .btn-danger:hover {
+      background-color: #7b1fa2;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 8px;
+      font-size: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .success {
+      color: #2e7d32;
+      border-left: 4px solid #4CAF50;
+      background: #e8f5e9;
+      padding: 12px;
+    }
+    .error {
+      color: #c62828;
+      border-left: 4px solid #f44336;
+      background: #ffebee;
+      padding: 12px;
+    }
+    .info {
+      color: #1565c0;
+      border-left: 4px solid #2196F3;
+      background: #e3f2fd;
+      padding: 12px;
+    }
+    .result-area {
+      margin: 20px 0;
+    }
+    .stats-area {
+      margin-top: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .stats-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      margin-top: 15px;  /* 增加顶部间距 */
+      flex-wrap: wrap;
+      padding-top: 5px;   /* 新增：内边距 */
+    }
+    .stats-buttons button {
+      background-color: #607d8b;
+      width: auto;
+    }
+    .stats-buttons button:hover {
+      background-color: #455a64;
+    }
+    hr {
+      margin: 30px 0;
+      border: none;
+      border-top: 1px solid #ddd;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    .badge-job1 {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    .badge-job2 {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+    .badge-job3 {
+      background-color: #fff3e0;
+      color: #e65100;
+    }
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #4CAF50;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .note {
+      background: #fff8e1;
+      padding: 10px;
+      border-left: 4px solid #ffc107;
+      font-size: 12px;
+      margin-top: 10px;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>光缆生产工艺数据处理系统 <span style="font-size: 14px;">实验四：行为型设计模式</span></h1>
+  <p style="color: #666; margin-bottom: 20px;">支持作业1、实验2、实验3、实验4（相关性分析 + 回归预测）</p>
+
+  <!-- 四个实验的上传区域 -->
+  <div class="upload-row">
+    <!-- 作业1：生产数据上传卡片 -->
+    <div class="upload-card">
+      <h3>作业1 生产数据 <span class="badge badge-job1">原始格式</span></h3>
+      <p style="font-size: 13px; color: #666;">HT_工序记录明细（无备注信息列）</p>
+      <input type="file" id="job1FileInput" accept=".xlsx,.xls" />
+      <div class="file-info" id="job1FileInfo"></div>
+      <button id="job1UploadBtn" class="btn-primary" onclick="uploadJob1Data()">上传作业1数据</button>
+      <div class="note">适用于：作业1的6月/7月/8月生产数据（无备注信息）<br>API: POST /api/process</div>
+    </div>
+
+    <!-- 实验二：生产数据上传卡片 -->
+    <div class="upload-card">
+      <h3>实验二 生产数据 <span class="badge badge-job2">新格式</span></h3>
+      <p style="font-size: 13px; color: #666;">HT_工序记录明细V2（无备注信息列）</p>
+      <input type="file" id="job2FileInput" accept=".xlsx,.xls" />
+      <div class="file-info" id="job2FileInfo"></div>
+      <button id="job2UploadBtn" class="btn-primary" onclick="uploadJob2Data()">上传实验二数据</button>
+      <div class="note">适用于：实验二6月/7月/8月生产数据（含备注信息）<br>API: POST /api/v2/process/upload</div>
+    </div>
+
+    <!-- 实验三：品质数据上传卡片 -->
+    <div class="upload-card">
+      <h3>实验三 品质数据 <span class="badge badge-job3">检验数据</span></h3>
+      <p style="font-size: 13px; color: #666;">品质检验Excel（含检验参数、IsOK）</p>
+      <input type="file" id="job3FileInput" accept=".xlsx,.xls" />
+      <div class="file-info" id="job3FileInfo"></div>
+      <button id="job3UploadBtn" class="btn-primary" onclick="uploadJob3Data()">上传品质数据</button>
+      <div class="note">适用于：实验三6月/7月/8月品质检验数据<br>API: POST /api/quality/upload</div>
+    </div>
+
+    <!-- 实验四：数据上传区域（9-12月） -->
+    <div class="upload-row" style="background: #f3e5f5; padding: 15px; border-radius: 8px; margin-top: 0;">
+      <div class="upload-card" style="background: #fff; border: 2px solid #9c27b0;">
+        <h3>实验四 新增数据 <span class="badge badge-job4">9-12月</span></h3>
+        <p style="font-size: 13px; color: #666;">为相关性分析和回归预测提供更多样本</p>
+        <input type="file" id="job4ProcessFileInput" accept=".xlsx,.xls" />
+        <div class="file-info" id="job4ProcessFileInfo"></div>
+        <button class="btn-danger" onclick="uploadJob4ProcessData()">上传工序记录(9-12月)</button>
+        <div style="margin: 10px 0; text-align: center; color: #999;">或</div>
+        <input type="file" id="job4QualityFileInput" accept=".xlsx,.xls" />
+        <div class="file-info" id="job4QualityFileInfo"></div>
+        <button class="btn-danger" onclick="uploadJob4QualityData()">上传品质检验(9-12月)</button>
+        <div class="note">实验四需要上传9月、10月、11月、12月的补充数据，以增加样本量<br>API: POST /api/v2/process/upload 和 /api/quality/upload</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果显示区域 -->
+  <div id="result" class="result-area"></div>
+
+  <hr/>
+
+    <!-- 统计查询区域（包含实验四功能） -->
+    <div class="stats-area">
+      <h2>统计查询与分析（实验四）</h2>
+
+      <!-- Tab 切换 -->
+      <div class="tab-container">
+        <button class="tab-btn active" onclick="switchTab('stats-tab')"> 基础统计</button>
+        <button class="tab-btn" onclick="switchTab('correlation-tab')">8x10相关性分析</button>
+        <button class="tab-btn" onclick="switchTab('regression-tab')"> 回归预测</button>
+        <button class="tab-btn" onclick="switchTab('data-tab')"> 数据总览</button>
+      </div>
+
+      <!-- Tab 1: 基础统计 -->
+      <div id="stats-tab" class="tab-content active">
+        <div class="stats-buttons">
+          <button class="btn-secondary" onclick="queryMaterialPurity()">物料纯度统计</button>
+          <button class="btn-secondary" onclick="queryOperatorPurity()">操机手纯度统计</button>
+          <button class="btn-secondary" onclick="queryQualityScores()">质检评分统计</button>
+          <button class="btn-secondary" onclick="queryMaterialList()">物料列表</button>
+          <button class="btn-secondary" onclick="queryBatchList()">批次列表</button>
+        </div>
+    <div id="statsResult">
+      <p style="color: #999; text-align: center;">点击上方按钮查询统计结果</p>
+    </div>
+  </div>
+      <!-- Tab 2: 8x10相关性分析（实验四核心） -->
+      <div id="correlation-tab" class="tab-content">
+        <div class="stats-buttons">
+          <button class="btn-warning" onclick="performCorrelationAnalysis()">执行8x10相关性分析</button>
+          <button class="btn-secondary" onclick="showCorrelationMatrix()"> 显示相关性矩阵</button>
+          <button class="btn-secondary" onclick="showTopCorrelations()"> 显示Top10强相关</button>
+          <select id="materialSelectForCorrelation" style="padding: 8px; border-radius: 4px;">
+            <option value="">所有物料</option>
+          </select>
+        </div>
+        <div id="correlationResult">
+          <p style="color: #999; text-align: center;">点击"执行8x10相关性分析"计算Pearson相关系数</p>
+        </div>
+      </div>
+
+      <!-- Tab 3: 回归预测（实验四核心） -->
+      <div id="regression-tab" class="tab-content">
+        <div class="stats-buttons">
+          <button class="btn-danger" onclick="trainRegressionModels()">训练Random Forest模型</button>
+          <button class="btn-secondary" onclick="showRegressionResults()"> 查看模型评估结果</button>
+          <button class="btn-secondary" onclick="healthCheck()">系统健康检查</button>
+        </div>
+        <div id="regressionResult">
+          <p style="color: #999; text-align: center;">点击"训练Random Forest模型"对Top5定量字段建立回归预测器</p>
+          <div class="note"> 提示：请先上传9-12月的补充数据以增加训练样本量</div>
+        </div>
+      </div>
+
+      <!-- Tab 4: 数据总览 -->
+      <div id="data-tab" class="tab-content">
+        <div class="stats-buttons">
+          <button class="btn-secondary" onclick="showDataSummary()"> 数据量统计</button>
+          <button class="btn-secondary" onclick="showBatchDetail()"> 批次明细</button>
+        </div>
+        <div id="dataResult">
+          <p style="color: #999; text-align: center;">点击按钮查看数据总览</p>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  // ========== Tab 切换 ==========
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ========== 文件选择显示 ==========
+  function setupFileInput(inputId, infoId) {
+    document.getElementById(inputId).addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      const info = document.getElementById(infoId);
+      if (file) {
+        info.innerHTML = `已选择: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+        info.style.color = '#4CAF50';
+      } else {
+        info.innerHTML = '';
+      }
+    });
+  }
+  setupFileInput('job1FileInput', 'job1FileInfo');
+  setupFileInput('job2FileInput', 'job2FileInfo');
+  setupFileInput('job3FileInput', 'job3FileInfo');
+  setupFileInput('job4ProcessFileInput', 'job4ProcessFileInfo');
+  setupFileInput('job4QualityFileInput', 'job4QualityFileInfo');
+
+  // 加载物料列表
+  async function loadMaterialSelect() {
+    try {
+      const response = await fetch('/api/statistics/materials');
+      const materials = await response.json();
+      const select = document.getElementById('materialSelectForCorrelation');
+      select.innerHTML = '<option value="">所有物料</option>';
+      if (materials) {
+        materials.forEach(m => {
+          select.innerHTML += `<option value="${m.materialId}">${m.materialId} - ${m.materialName || ''}</option>`;
+        });
+      }
+    } catch (error) {
+      console.error('加载物料列表失败', error);
+    }
+  }
+  loadMaterialSelect();
+
+
+  // ========== 加载状态控制 ==========
+  function showLoading(btnId, show) {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+      if (show) {
+        btn.disabled = true;
+        btn.innerHTML = btn.innerHTML + '<span class="loading"></span>';
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = btn.innerHTML.replace('<span class="loading"></span>', '');
+      }
+    }
+  }
+
+  // ========== 结果显示 ==========
+  function showResult(message, type) {
+    const resultDiv = document.getElementById('result');
+    const colorClass = type === 'success' ? 'success' : (type === 'error' ? 'error' : 'info');
+    resultDiv.innerHTML = '<div class="' + colorClass + '"><pre>' + message + '</pre></div>';
+    if (type === 'info') {
+      setTimeout(() => {
+        if (resultDiv.innerHTML === '<div class="' + colorClass + '"><pre>' + message + '</pre></div>') {
+          resultDiv.innerHTML = '';
+        }
+      }, 5000);
+    }
+  }
+
+  // ========== 1. 上传作业1数据（原始格式，无备注） ==========
+  async function uploadJob1Data() {
+    const fileInput = document.getElementById('job1FileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      showResult('请选择作业1的生产数据文件（.xlsx）', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    showResult(' 正在处理作业1数据...', 'info');
+    showLoading('job1UploadBtn', true);
+
+    try {
+      const response = await fetch('/api/process', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      let message = '';
+      if (result.successBatches > 0) {
+        message += `成功处理: ${result.successBatches} 个批次\n`;
+      }
+      if (result.failBatches > 0) {
+        message += `失败: ${result.failBatches} 个批次\n`;
+      }
+      if (result.errorMessages && result.errorMessages.length > 0) {
+        message += `\n详细信息:\n${result.errorMessages.join('\n')}`;
+      }
+      message += `\n\n处理耗时: ${result.processingTimeMs} ms`;
+
+      showResult(message, result.failBatches === 0 ? 'success' : 'error');
+
+      fileInput.value = '';
+      document.getElementById('job1FileInfo').innerHTML = '';
+
+    } catch (error) {
+      showResult('上传失败: ' + error.message, 'error');
+    } finally {
+      showLoading('job1UploadBtn', false);
+    }
+  }
+
+  // ========== 2. 上传实验二数据（新格式，含备注，带验证） ==========
+  async function uploadJob2Data() {
+    const fileInput = document.getElementById('job2FileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      showResult('请选择实验二的生产数据文件（.xlsx）', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    showResult('正在处理实验二数据（含验证）...', 'info');
+    showLoading('job2UploadBtn', true);
+
+    try {
+      const response = await fetch('/api/v2/process/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json();
+
+      let message = '';
+      if (result.successBatches > 0) {
+        message += `成功处理: ${result.successBatches} 个批次\n`;
+      }
+      if (result.failBatches > 0) {
+        message += `失败: ${result.failBatches} 个批次\n`;
+      }
+      if (result.errorMessages && result.errorMessages.length > 0) {
+        message += `\n详细信息:\n${result.errorMessages.join('\n')}`;
+      }
+      message += `\n\n处理耗时: ${result.processingTimeMs} ms`;
+
+      showResult(message, result.failBatches === 0 ? 'success' : 'error');
+
+      fileInput.value = '';
+      document.getElementById('job2FileInfo').innerHTML = '';
+
+    } catch (error) {
+      showResult('上传失败: ' + error.message, 'error');
+    } finally {
+      showLoading('job2UploadBtn', false);
+    }
+  }
+
+  // ========== 3. 上传实验三品质数据 ==========
+  async function uploadJob3Data() {
+    const fileInput = document.getElementById('job3FileInput');
+    const file = fileInput.files[0];
+
+    if (!file) {
+      showResult('请选择品质检验数据文件（.xlsx）', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    showResult('正在导入品质检验数据（含参数解析和IsOK验证）...', 'info');
+    showLoading('job3UploadBtn', true);
+
+    try {
+      const response = await fetch('/api/quality/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      // 先获取响应文本，再判断如何解析
+      const text = await response.text();
+
+      // 尝试解析为JSON
+      try {
+        const result = JSON.parse(text);
+        if (result.totalCount !== undefined) {
+          message += `总计导入: ${result.totalCount} 条记录\n`;
+          message += `无效记录: ${result.invalidCount} 条（IsOK可能存在错误）\n`;
+          if (result.invalidRecords && result.invalidRecords.length > 0) {
+            message += `\n 请检查以下批次的IsOK字段:\n`;
+            result.invalidRecords.forEach(record => {
+              message += `  - 批号: ${record.batchNo}, 检查项目: ${record.checkItem}\n`;
+            });
+          }
+        } else {
+          message = JSON.stringify(result, null, 2);
+        }
+      } catch (e) {
+        // 不是JSON，直接显示文本
+        message = text;
+      }
+
+      showResult(message, 'success');
+
+      fileInput.value = '';
+      document.getElementById('job3FileInfo').innerHTML = '';
+
+    } catch (error) {
+      showResult('导入失败: ' + error.message, 'error');
+    } finally {
+      showLoading('job3UploadBtn', false);
+    }
+  }
+
+  // 实验四：上传补充的工序数据（9-12月）
+  async function uploadJob4ProcessData() {
+    const fileInput = document.getElementById('job4ProcessFileInput');
+    const file = fileInput.files[0];
+    if (!file) { showResult('请选择9-12月的工序记录文件', 'error'); return; }
+    const formData = new FormData();
+    formData.append('file', file);
+    const btn = event.target;
+    showResult('正在上传实验四补充工序数据...', 'info');
+    showLoading(btn, true);
+    try {
+      const response = await fetch('/api/v2/process/upload', { method: 'POST', body: formData });
+      const result = await response.json();
+      showResult(`实验四工序数据导入完成\n成功: ${result.successBatches} 批次\n失败: ${result.failBatches}\n耗时: ${result.processingTimeMs}ms`,
+              result.failBatches === 0 ? 'success' : 'error');
+      fileInput.value = '';
+      document.getElementById('job4ProcessFileInfo').innerHTML = '';
+      loadMaterialSelect();
+    } catch (error) {
+      showResult('上传失败: ' + error.message, 'error');
+    } finally {
+      showLoading(btn, false);
+    }
+  }
+
+  // 实验四：上传补充的品质数据（9-12月）
+  async function uploadJob4QualityData() {
+    const fileInput = document.getElementById('job4QualityFileInput');
+    const file = fileInput.files[0];
+    if (!file) { showResult('请选择9-12月的品质检验文件', 'error'); return; }
+    const formData = new FormData();
+    formData.append('file', file);
+    const btn = event.target;
+    showResult('正在上传实验四补充品质数据...', 'info');
+    showLoading(btn, true);
+    try {
+      const response = await fetch('/api/quality/upload', { method: 'POST', body: formData });
+      const result = await response.json();
+      showResult(`实验四品质数据导入完成\n导入: ${result.totalCount} 条记录\n无效: ${result.invalidCount} 条`,
+              'success');
+      fileInput.value = '';
+      document.getElementById('job4QualityFileInfo').innerHTML = '';
+    } catch (error) {
+      showResult('上传失败: ' + error.message, 'error');
+    } finally {
+      showLoading(btn, false);
+    }
+  }
+
+  // ========== 统计查询函数 ==========
+  async function queryMaterialPurity() {
+    const statsDiv = document.getElementById('statsResult');
+    statsDiv.innerHTML = '<p>查询中...</p>';
+    try {
+      const response = await fetch('/api/statistics/materials/purity');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      statsDiv.innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+    } catch (error) {
+      statsDiv.innerHTML = '<p class="error">查询失败: ' + error.message + '</p>';
+    }
+  }
+
+  async function queryOperatorPurity() {
+    const statsDiv = document.getElementById('statsResult');
+    statsDiv.innerHTML = '<p>查询中...</p>';
+    try {
+      const response = await fetch('/api/statistics/operators/purity');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      statsDiv.innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+    } catch (error) {
+      statsDiv.innerHTML = '<p class="error">查询失败: ' + error.message + '</p>';
+    }
+  }
+
+  async function queryQualityScores() {
+    const statsDiv = document.getElementById('statsResult');
+    statsDiv.innerHTML = '<p>查询质检评分中...</p>';
+    try {
+      const response = await fetch('/api/quality/scores');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      statsDiv.innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+    } catch (error) {
+      statsDiv.innerHTML = '<p class="error">查询失败: ' + error.message + '</p>';
+    }
+  }
+
+  async function queryMaterialList() {
+    const statsDiv = document.getElementById('statsResult');
+    statsDiv.innerHTML = '<p>查询中...</p>';
+    try {
+      const response = await fetch('/api/statistics/materials');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      statsDiv.innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+    } catch (error) {
+      statsDiv.innerHTML = '<p class="error">查询失败: ' + error.message + '</p>';
+    }
+  }
+
+  async function queryBatchList() {
+    const statsDiv = document.getElementById('statsResult');
+    statsDiv.innerHTML = '<p>查询中...</p>';
+    try {
+      const response = await fetch('/api/statistics/batches');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      statsDiv.innerHTML = '<pre>' + JSON.stringify(result, null, 2) + '</pre>';
+    } catch (error) {
+      statsDiv.innerHTML = '<p class="error">查询失败: ' + error.message + '</p>';
+    }
+  }
+
+  // ========== 实验四：相关性分析 ==========
+  async function performCorrelationAnalysis() {
+    const div = document.getElementById('correlationResult');
+    const materialId = document.getElementById('materialSelectForCorrelation').value;
+    div.innerHTML = '<p>正在执行Pearson相关性分析，请稍候...</p>';
+    try {
+      let url = '/api/v4/analysis/correlation/matrix';
+      if (materialId) url += `?materialId=${materialId}`;
+      const response = await fetch(url);
+      const data = await response.json();
+      if (data.status === 'success') {
+        let html = '<h3>8x10 Pearson相关性分析矩阵</h3>';
+        html += `<p>物料: ${data.materialId || '所有物料'} | 相关对数: ${data.totalPairs || 0}</p>`;
+        if (data.data && data.data.length > 0) {
+          const processParams = [...new Set(data.data.map(d => d.processParam))];
+          const qualityParams = [...new Set(data.data.map(d => d.qualityParam))];
+          html += '<table class="correlation-table"><thead><tr><th>工艺参数\\品质参数</th>';
+          qualityParams.forEach(q => html += `<th>${q}</th>`);
+          html += '</tr></thead><tbody>';
+          processParams.forEach(p => {
+            html += `<tr><td><b>${p}</b></td>`;
+            qualityParams.forEach(q => {
+              const item = data.data.find(d => d.processParam === p && d.qualityParam === q);
+              if (item && item.pearsonCoefficient !== null) {
+                const corr = parseFloat(item.pearsonCoefficient);
+                const color = corr > 0 ? '#e8f5e9' : '#ffebee';
+                html += `<td style="background:${color}">${corr.toFixed(3)}<br><span style="font-size:10px;">${item.correlationStrength}</span></td>`;
+              } else {
+                html += '<td>N/A</td>';
+              }
+            });
+            html += '</tr>';
+          });
+          html += '</tbody></table>';
+        } else {
+          html += '<p> 暂无数据，请先上传9-12月的补充数据</p>';
+        }
+        div.innerHTML = html;
+      } else {
+        div.innerHTML = `<p class="error">分析失败: ${data.message}</p>`;
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">请求失败: ${error.message}</p>`;
+    }
+  }
+
+  async function showCorrelationMatrix() {
+    const div = document.getElementById('correlationResult');
+    try {
+      const response = await fetch('/api/v4/analysis/correlation/table');
+      const data = await response.json();
+      if (data.status === 'success' && data.data) {
+        const t = data.data;
+        let html = '<h3>8x10关联分析表格</h3><table class="correlation-table"><thead><tr><th>工艺参数</th>';
+        t.quality_params?.forEach(q => html += `<th>${q}</th>`);
+        html += '</tr></thead><tbody>';
+        for (let i = 0; i < t.process_params?.length; i++) {
+          html += `<tr><td><b>${t.process_params[i]}</b></td>`;
+          for (let j = 0; j < t.quality_params?.length; j++) {
+            const val = t.matrix?.[i]?.[j] || 'N/A';
+            html += `<td>${val}</td>`;
+          }
+          html += '</tr>';
+        }
+        html += '</tbody>划线';
+        div.innerHTML = html;
+      } else {
+        div.innerHTML = '<p>暂无数据</p>';
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">请求失败: ${error.message}</p>`;
+    }
+  }
+
+  async function showTopCorrelations() {
+    const div = document.getElementById('correlationResult');
+    try {
+      const response = await fetch('/api/v4/analysis/correlation/matrix');
+      const data = await response.json();
+      if (data.status === 'success' && data.data) {
+        const sorted = [...data.data].sort((a, b) => Math.abs(b.pearsonCoefficient) - Math.abs(a.pearsonCoefficient)).slice(0, 10);
+        let html = '<h3>Top10 强相关性</h3><table class="correlation-table"><thead><tr><th>工艺参数</th><th>品质参数</th><th>相关系数</th><th>相关强度</th><th>样本数</th></tr></thead><tbody>';
+        sorted.forEach(item => {
+          html += `<tr><td>${item.processParam}</td><td>${item.qualityParam}</td>
+            <td style="background:${item.pearsonCoefficient > 0 ? '#e8f5e9' : '#ffebee'}">${item.pearsonCoefficient.toFixed(4)}</td>
+            <td>${item.correlationStrength}</td><td>${item.sampleCount}</td></tr>`;
+        });
+        html += '</tbody></table>';
+        div.innerHTML = html;
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">请求失败: ${error.message}</p>`;
+    }
+  }
+
+  // ========== 实验四：回归预测 ==========
+  async function trainRegressionModels() {
+    const div = document.getElementById('regressionResult');
+    div.innerHTML = '<p> 正在训练Random Forest回归模型，请稍候（可能需要1-2分钟）...</p>';
+    try {
+      const response = await fetch('/api/v4/analysis/regression/train-all?includeMaterialId=true', { method: 'POST' });
+      const data = await response.json();
+      if (data.status === 'success') {
+        const summary = data.summary || {};
+        const details = data.details || [];
+        let html = '<h3> Random Forest 回归模型训练结果</h3>';
+        html += `<p> 成功训练模型数: ${summary.model_count || 0}</p>`;
+        html += `<p> 平均R²: ${((summary.avg_r2_score || 0) * 100).toFixed(2)}% | 平均RMSE: ${(summary.avg_rmse || 0).toFixed(4)}</p>`;
+        html += '<table class="correlation-table"><thead><tr><th>目标参数</th><th>R²</th><th>RMSE</th><th>MAE</th><th>精确率</th><th>性能评级</th></tr></thead><tbody>';
+        details.forEach(model => {
+          const r2 = model.r2Score || 0;
+          let rating = r2 >= 0.9 ? ' 优秀' : (r2 >= 0.7 ? ' 良好' : (r2 >= 0.5 ? ' 一般' : ' 较差'));
+          html += `<tr><td><b>${model.targetParam}</b></td>
+            <td style="background:${r2 >= 0.7 ? '#e8f5e9' : '#ffebee'}">${(r2 * 100).toFixed(2)}%</td>
+            <td>${model.rmse?.toFixed(4)}</td><td>${model.mae?.toFixed(4)}</td>
+            <td>${model.precision ? (model.precision * 100).toFixed(2) + '%' : 'N/A'}</td>
+            <td>${rating}</td></tr>`;
+        });
+        html += '</tbody></table>';
+        div.innerHTML = html;
+      } else {
+        div.innerHTML = `<p class="error">训练失败: ${data.message}</p>`;
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">请求失败: ${error.message}<br>请确保Python环境已配置</p>`;
+    }
+  }
+
+  async function showRegressionResults() {
+    const div = document.getElementById('regressionResult');
+    try {
+      const response = await fetch('/api/v4/analysis/regression/targets');
+      const data = await response.json();
+      if (data.status === 'success') {
+        let html = '<h3> 支持预测的Top5定量字段</h3><ul>';
+        data.targets.forEach(t => html += `<li>${t}</li>`);
+        html += '</ul><p> 提示：请先点击"训练Random Forest模型"</p>';
+        div.innerHTML = html;
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">请求失败: ${error.message}</p>`;
+    }
+  }
+
+  async function healthCheck() {
+    const div = document.getElementById('regressionResult');
+    try {
+      const response = await fetch('/api/v4/analysis/health');
+      const data = await response.json();
+      div.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+    } catch (error) {
+      div.innerHTML = `<p class="error">健康检查失败: ${error.message}</p>`;
+    }
+  }
+
+  // ========== 数据总览 ==========
+  async function showDataSummary() {
+    const div = document.getElementById('dataResult');
+    div.innerHTML = '<p>查询中...</p>';
+    try {
+      const [materials, batches, quality] = await Promise.all([
+        fetch('/api/statistics/materials').then(r => r.json()),
+        fetch('/api/statistics/batches').then(r => r.json()),
+        fetch('/api/quality/scores').then(r => r.json())
+      ]);
+      let html = '<h3> 数据量统计</h3>';
+      html += `<p> 物料品号数: ${materials?.length || 0}</p>`;
+      html += `<p> 生产批次总数: ${batches?.length || 0}</p>`;
+      html += `<p> 品质检验记录数: ${Object.keys(quality || {}).length > 0 ? '有数据' : '暂无'}</p>`;
+      div.innerHTML = html;
+    } catch (error) {
+      div.innerHTML = `<p class="error">查询失败: ${error.message}</p>`;
+    }
+  }
+
+  async function showBatchDetail() {
+    const div = document.getElementById('dataResult');
+    try {
+      const response = await fetch('/api/statistics/batches');
+      const batches = await response.json();
+      if (batches && batches.length > 0) {
+        let html = '<h3> 批次明细（最近20条）</h3><div class="batch-list"><table class="correlation-table"><thead><tr><th>批号</th><th>物料品号</th><th>设备名称</th><th>生产日期</th><th>操机手</th></tr></thead><tbody>';
+        batches.slice(0, 20).forEach(b => {
+          html += `<tr>
+            <td>${b.batchNo || '-'}</td>
+            <td>${b.materialId || '-'}</td>
+            <td>${b.deviceName || '-'}</td>
+            <td>${b.produceDate ? b.produceDate.substring(0, 10) : '-'}</td>
+            <td>${b.operator || '-'}</td>
+          </tr>`;
+        });
+        html += '</tbody></table></div>';
+        div.innerHTML = html;
+      } else {
+        div.innerHTML = '<p>暂无批次数据，请先上传文件</p>';
+      }
+    } catch (error) {
+      div.innerHTML = `<p class="error">查询失败: ${error.message}</p>`;
+    }
+  }
+
+
+
+  // 支持回车键上传
+  document.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && document.activeElement && document.activeElement.type === 'file') {
+      const id = document.activeElement.id;
+      if (id === 'job1FileInput') uploadJob1Data();
+      else if (id === 'job2FileInput') uploadJob2Data();
+      else if (id === 'job3FileInput') uploadJob3Data();
+    }
+  });
+</script>
+</body>
+</html>

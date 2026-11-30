@@ -1,0 +1,145 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cable-process-system
+  profiles:
+    active:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+  datasource:
+      url: jdbc:mysql://localhost:3306/cable_process_db_v4?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+      username: root
+      password: root
+      driver-class-name: com.mysql.cj.jdbc.Driver
+
+python:
+  path: D:/python/python.exe
+  script:
+    dir: G:/新建文件夹/2022150181张钰琳交作业/软件架构与设计模式/实验四/cable-process-system-V4/src/python_scripts
+
+cleaning:
+  logging:
+    enabled: true #启用日志装饰器
+  monitor:
+    enabled: true #启用性能装饰器
+  full:
+    enabled: false #启用全功能装饰器
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+
+# 工艺参数统一配置
+cable:
+  param:
+    required-codes:
+      - "254"
+      - "256"
+      - "262"
+      - "263"
+      - "265"
+      - "267"
+      - "257"
+      - "258"
+    vector-fields:
+      - "254"
+      - "256"
+      - "262"
+      - "263"
+      - "265"
+      - "267"
+      - "258"
+      - "deviceName"
+    details:
+      "254":
+        name: "缆芯外径"
+        unit: "mm"
+        min-value: 0.1
+        max-value: 50.0
+        precision: 3
+        description: "光缆缆芯直径"
+        aliases:
+          - "缆芯外径(mm)"
+          - "缆芯外径（mm）"
+      "256":
+        name: "护套外径"
+        unit: "mm"
+        min-value: 0.1
+        max-value: 100.0
+        precision: 3
+        description: "护套外层直径"
+        aliases:
+          - "护套外径(mm)"
+          - "护套外径（mm）"
+      "262":
+        name: "挤出内模"
+        unit: "mm"
+        min-value: 0.1
+        max-value: 50.0
+        precision: 3
+        description: "挤出内模模具尺寸"
+        aliases:
+          - "挤出内模(mm)"
+          - "挤出内模（mm）"
+      "263":
+        name: "挤出外模"
+        unit: "mm"
+        min-value: 0.1
+        max-value: 100.0
+        precision: 3
+        description: "挤出机外模具尺寸"
+        aliases:
+          - "挤出外模(mm)"
+          - "挤出外模（mm）"
+      "265":
+        name: "螺杆速度"
+        unit: "rpm"
+        min-value: 0.0
+        max-value: 200.0
+        precision: 2
+        description: "挤出机螺杆转速"
+        aliases:
+          - "螺杆速度(rpm)"
+          - "螺杆速度（转/分）"
+      "267":
+        name: "螺杆电流"
+        unit: "A"
+        min-value: 0.0
+        max-value: 500.0
+        precision: 2
+        description: "挤出机螺杆工作电流"
+        aliases:
+          - "螺杆电流(A)"
+          - "螺杆电流（A）"
+      "257":
+        name: "生产速度"
+        unit: "m/min"
+        min-value: 0.0
+        max-value: 500.0
+        precision: 2
+        description: "设定的生产速度"
+        aliases:
+          - "生产速度(米/分)"
+          - "生产速度（m/min）"
+      "258":
+        name: "实际生产速度"
+        unit: "m/min"
+        min-value: 0.0
+        max-value: 500.0
+        precision: 2
+        description: "实际测量的生产速度"
+        aliases:
+          - "实际生产速度(m/min)"
+          - "实际生产速度（m/min）"
