@@ -38,7 +38,7 @@
 3. `process_params` (工艺参数明细表)：存储 8 个工艺参数值，包含原始值（`raw_value`）和有效性标记（`is_valid`）。
 4. `quality_logs` (数据质量日志表)：记录清洗过程中的缺失值、超出范围等异常。
 
-![活动图](G:\新建文件夹\2022150181张钰琳交作业\软件架构与设计模式\实验四\cable-process-system-V4\.assets\活动图.png)
+![活动图](cable-process-system-V4\.assets\活动图.png)
 
 ## 环境要求
 
