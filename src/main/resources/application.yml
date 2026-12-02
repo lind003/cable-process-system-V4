@@ -12,8 +12,8 @@ spring:
       max-request-size: 100MB
   datasource:
       url: jdbc:mysql://localhost:3306/cable_process_db_v4?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
-      username: root
-      password: root
+      username: 
+      password: 
       driver-class-name: com.mysql.cj.jdbc.Driver
 
 python:
