@@ -19,7 +19,7 @@ spring:
 python:
   path: D:/python/python.exe
   script:
-    dir: G:/新建文件夹/2022150181张钰琳交作业/软件架构与设计模式/实验四/cable-process-system-V4/src/python_scripts
+    dir: 
 
 cleaning:
   logging:
